@@ -47,3 +47,100 @@ class Solution {
         return first == s.length();
     }
 }
+
+Question - 3
+Reverse a LL 
+Leetcode - 206
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+class Solution {
+    public ListNode reverseList(ListNode head) {
+        ListNode prev = null;
+        ListNode curr = head;
+
+        while(curr != null) {
+            ListNode next = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = next;
+        }
+        return prev;
+    }
+}
+
+Question - 4
+Middle of LL 
+Leetcode 876
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+class Solution {
+    public ListNode middleNode(ListNode head) {
+        ListNode slow = head;
+        ListNode fast = head;
+
+        while(fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+        return slow;
+    }
+}
+
+Question - 5
+LinkedList Cycle 1 
+Leetcode 141
+public class Solution {
+    public boolean hasCycle(ListNode head) {
+        ListNode slow = head;
+        ListNode fast = head;
+
+        while(fast != null && fast.next != null){
+            slow = slow.next;
+            fast = fast.next.next;
+            if(slow == fast){
+                return true;
+            }
+        }
+        return false;
+    }
+}
+
+Question 5[a] 
+LinkedList Cycle II
+Leetcode 142
+public class Solution {
+    public ListNode detectCycle(ListNode head) {
+         ListNode s=head;
+        ListNode f=head;
+        while( f!=null && f.next != null){
+            s=s.next;
+            f=f.next.next;
+            if(s==f){
+                s = head;
+                while (s != f) {
+                    s = s.next;
+                    f = f.next;    
+               }
+               return s;
+            }
+        }
+        return null ;
+    }
+}
+
