@@ -96,3 +96,7 @@ class Solution {
         return Math.max(pick, notpick);
     }
 }
+
+QUESTION - 7 
+78- SUBSETS 
+{recursion tree)
