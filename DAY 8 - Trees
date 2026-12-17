@@ -1,0 +1,180 @@
+Question - 1
+PreOrder Traversal
+LeetCode 144
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+
+    public static void traversal(TreeNode root, List<Integer> ans){
+        // base condition 
+        if(root == null){
+            return;
+        }
+        // logic 
+        ans.add(root.val);
+        traversal(root.left, ans);
+        traversal(root.right, ans);
+    }
+
+    public List<Integer> preorderTraversal(TreeNode root) {
+    List<Integer> ans = new ArrayList<>();
+    traversal(root, ans);
+    return ans;    
+    }
+}
+
+Question - 2 
+Inorder Traversal 
+Leetcode - 94
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+
+    public static void traversal(TreeNode root, List<Integer> ans){
+        // base condition 
+        if(root == null){
+            return;
+        }
+        // logic 
+        traversal(root.left, ans);
+        ans.add(root.val);
+        traversal(root.right, ans);
+    }
+
+    public List<Integer> inorderTraversal(TreeNode root) {
+    List<Integer> ans = new ArrayList<>();
+    traversal(root, ans);
+    return ans;    
+    }
+}
+
+Question - 3
+PostOrder Traversal 
+Leetcode 145 
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+
+    public static void traversal(TreeNode root, List<Integer> ans){
+        // base condition 
+        if(root == null){
+            return;
+        }
+        // logic 
+        traversal(root.left, ans);
+        traversal(root.right, ans);
+        ans.add(root.val);
+
+    }
+
+    public List<Integer> postorderTraversal(TreeNode root) {
+    List<Integer> ans = new ArrayList<>();
+    traversal(root, ans);
+    return ans;   
+    }
+}
+
+Question - 4
+Maximum Depth of Binary Tree
+Leetcode - 104
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    public int maxDepth(TreeNode root) {
+        // base condition 
+        if(root == null){
+            return 0;
+        }
+        // logic 
+        int left = maxDepth(root.left);
+        int right = maxDepth(root.right);
+        return Math.max(left, right ) + 1;
+    }
+}
+
+Question - 5
+Same Tree
+Leetcode 100 
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    public boolean isSameTree(TreeNode p, TreeNode q) {
+        // base condition 
+        if(p == null && q == null){
+            return true;
+        }
+        if(p == null || q == null){
+            return false;
+        }
+        // logic 
+        if(p.val != q.val){
+            return false;
+        }
+        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);
+    }
+}
